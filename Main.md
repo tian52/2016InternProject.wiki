@@ -9,9 +9,9 @@ accurate statistical analysis of complex proteomics data. The flow of summer pro
 start with the simplest case and ramp up complexity.
 
 ## Models
-* [model 1](/tian52/2016InternProject/wiki/Hierarchical-model-established-for-multiple-proteins-devided-into-two-groups):
+* [model 1](/tian52/2016InternProject/wiki/Model-1):
 One protein, two groups. Find the posterior distribution of the difference in means.
-* [model 2](/tian52/2016InternProject/wiki/Hierarchical-model-established-for-multiple-proteins-devided-into-two-groups): 
+* [model 2](/tian52/2016InternProject/wiki/Model-2): 
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein. 
 * Same as above but with shrinkage of the variance estimates.
 * Same as above and now with additional shrinkage on the effect size (difference in means).
