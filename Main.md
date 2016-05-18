@@ -1,7 +1,7 @@
 # Development of hierarchical models for proteomics data analysis
 A summer project for Yuan Tian @ PNNL with Vlad Petyuk. 2016.
 
-## The flow of summer project will start with the simplest case and ramp up complexity.
+## 
 * One protein, two groups. Find the posterior distribution of the difference in means.
 * Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
 * Same as above but with shrinkage of the variance estimates.
