@@ -1,8 +1,14 @@
 # Development of hierarchical models for proteomics data analysis
-A summer project for Yuan Tian @ PNNL with Vlad Petyuk. 2016.
-The flow of summer project will start with the simplest case and ramp up complexity.
+A summer project for Yuan Tian @ PNNL with Vlad Petyuk. May - August, 2016.
+Briefly, the objective is to develop hierarchical models that integrate the proteomics 
+data from the bottom (spectra or peptides) to the top level (proteins, proteoforms or pathways).
+Additionally the fully integrated model would allow for effective leveraging the 
+information across the measured analytes and shrink the estimates of the within-group variance
+and effect sizes. Comprehensive fully integrated models would allow for the most 
+accurate statistical analysis of complex proteomics data. The flow of summer project will 
+start with the simplest case and ramp up complexity.
 
-## Developed models
+## Models
 * One protein, two groups. Find the posterior distribution of the difference in means.
 * Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
 * Same as above but with shrinkage of the variance estimates.
