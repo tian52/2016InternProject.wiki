@@ -1,0 +1,14 @@
+To find the posterior distribution of the difference in group means with one protein of two groups, we consider a simple hierarchical model. The proteomics data are modeled as coming from a normal distribution that has mean parameters  μj = b * xj  and precision parameter τ (=1/σ2). Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
+
+![](https://github.com/tian52/2016InternProject/blob/master/Model%20-%20one%20protein_two%20groups.png)
+The model is:
+```
+model {
+   for ( i in 1:Ntotal ) {
+      y[i] ~ dnorm( mu[i] , tau )
+      mu[i] <- b*x[i]
+   }
+   tau <- pow( sigma , -2 )
+   sigma ~ dunif(0,10) # the standard deviation
+   b ~ dnorm( 0.0 , 1e-12 )  # flat prior on b
+}```
