@@ -10,7 +10,7 @@ start with the simplest case and ramp up complexity.
 
 ## Models
 * One protein, two groups. Find the posterior distribution of the difference in means.
-* Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
+* Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein. ([Hierarchical model illustration](https://docs.google.com/drawings/d/1moqjlPx2rnVWTTcOwutsXpWIKLFSIgBt1cvU-2EAqmo/edit?usp=sharing))
 * Same as above but with shrinkage of the variance estimates.
 * Same as above and now with additional shrinkage on the effect size (difference in means).
 
