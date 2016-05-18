@@ -9,3 +9,4 @@ A summer project for Yuan Tian @ PNNL with Vlad Petyuk. 2016.
 
 ## Resources
 * <http://doingbayesiandataanalysis.blogspot.com/>
+* [list of exemplary github wikis](https://github.com/showcases/projects-with-great-wikis)
