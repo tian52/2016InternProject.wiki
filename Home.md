@@ -9,8 +9,7 @@ accurate statistical analysis of complex proteomics data. The flow of summer pro
 start with the simplest case and ramp up complexity.
 
 ## Models
-* [model 1](/tian52/2016InternProject/wiki/Model-1):
-One protein, two groups. Find the posterior distribution of the difference in means.
+* [One protein, two groups](/tian52/2016InternProject/wiki/Model-1)
 * [model 2](/tian52/2016InternProject/wiki/Model-2): 
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein. 
 * Same as above but with shrinkage of the variance estimates.
