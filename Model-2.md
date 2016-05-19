@@ -3,6 +3,8 @@ To build the hierarchical model for multiple proteins of two groups and to find 
 # Note
 This model represents ultimate shrinking of variances since there is only one sigma for all proteins.
 
+# Model Definition
+
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fuction3.png" width="130"> 
 
 and precision parameter
