@@ -1,4 +1,12 @@
-To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters  μij = bi * xij  and precision parameter τ (=1/σ2). Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
+To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/fuction3.png" width="130"> 
+
+and precision parameter
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/fuction2.png" width="120">.
+
+Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
 ![](https://github.com/tian52/2016InternProject/blob/master/Model%20-%20multiple%20proteins_two%20groups.png)
 The model is:
