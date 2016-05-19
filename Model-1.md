@@ -27,5 +27,5 @@ MCMC samples:
 Autocorrelation:
 ![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model1/autocorr_model1.png)
 
-Gelman-Rubin criterion:
+Gelman-Rubin criterion (A rule of thumb is that values of 1.1 and less suggests adequate convergence):
 ![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model1/gelman_model1.png)
