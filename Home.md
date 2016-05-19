@@ -15,6 +15,9 @@ Multiple proteins, two groups. Find the posterior distribution of the difference
 * Same as above but with shrinkage of the variance estimates.
 * Same as above and now with additional shrinkage on the effect size (difference in means).
 
+## Checking the models
+* Simulate the dataset of 1000 proteins. Vary amount of proteins showing differential expression. Does the model agree with frequentists approach.
+
 ## Resources
 * <http://doingbayesiandataanalysis.blogspot.com/>
 * [list of exemplary github wikis](https://github.com/showcases/projects-with-great-wikis)
