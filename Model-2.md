@@ -1,5 +1,8 @@
 To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
 
+# Note
+This model represents ultimate shrinking of variances since there is only one sigma for all proteins.
+
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fuction3.png" width="130"> 
 
 and precision parameter
