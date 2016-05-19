@@ -38,3 +38,6 @@ Autocorrelation:
 
 Gelman-Rubin criterion (A rule of thumb is that values of 1.1 and less suggests adequate convergence):
 ![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model1/gelman_model1.png)
+
+# Code
+The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model1/minimalistic_banova_v1.R)
