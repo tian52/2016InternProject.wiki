@@ -19,3 +19,5 @@ model {
    b ~ dnorm( 0.0 , 1e-12 )  # flat prior on b
 }
 ```
+Under this model, the MCMC samples and related diagnostics (autocorrelation,  Gelman-Rubin criterion) are plotted as below. Note that only one plot is shown as the sample for autocorrelation.
+
