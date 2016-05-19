@@ -21,3 +21,8 @@ model {
 ```
 Under this model, the MCMC samples and related diagnostics (autocorrelation,  Gelman-Rubin criterion) are plotted as below. Note that only one plot is shown as the sample for autocorrelation.
 
+![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model1/MCMC_Model1.png)
+
+![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model1/autocorr_model1.png)
+
+![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model1/gelman_model1.png)
