@@ -1,3 +1,7 @@
+# Objective
+One protein, two groups. Find the posterior distribution of the difference in means.
+
+# Model Description
 To find the posterior distribution of the difference in group means with one protein of two groups, we consider a simple hierarchical model. The proteomics data are modeled as coming from a normal distribution that has mean parameters  
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fuction1.png" width="130">  
 and precision parameter
@@ -20,6 +24,11 @@ model {
 }
 ```
 Under this model, the MCMC samples and related diagnostics (autocorrelation,  Gelman-Rubin criterion) are plotted as below. Note that only one plot is shown as the sample for autocorrelation.
+
+# Input Data
+Describe data simulation
+
+# Results
 
 MCMC samples:
 ![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model1/MCMC_Model1.png)
