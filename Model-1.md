@@ -26,7 +26,7 @@ model {
 Under this model, the MCMC samples and related diagnostics (autocorrelation,  Gelman-Rubin criterion) are plotted as below. Note that only one plot is shown as the sample for autocorrelation.
 
 # Input Data
-Two groups of protein data are simulated under Normal(0, 1) and Normal(1, 1) distributions, respectively. The mean of all simulated data is then deducted from each simulated data point to be sure that the data set is centered around 0.
+Two groups of protein data are simulated under Normal(0, 1) and Normal(1, 1) distributions, respectively. The mean of all simulated data is then subtracted from each simulated data point to be sure that the data set is centered around 0.
 
 The code to simulate data is:
 ```r
