@@ -41,7 +41,7 @@ Under this model, the MCMC samples and related diagnostics (autocorrelation,  Ge
 Two groups of protein data (in this case we simulated two groups from the same distribution, thus should be no difference) are simulated for each protein (10 in the example) independently under Normal(0, 1) distribution. The mean of each row (represents the mean of one protein) is then deducted from the data points within that row to be sure that the data set is centered around 0.
 
 The code to simulate data is:
-```
+```r
 #-- THE DATA.
 #-------------------------------------------------------
 # let's generate iTRAQ-like dataset
