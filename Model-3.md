@@ -62,4 +62,4 @@ Autocorrelation:
 
 Gelman-Rubin criterion:
 ![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_modle3_1.png)
-![](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_model3_2.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_modle3_2.png)
