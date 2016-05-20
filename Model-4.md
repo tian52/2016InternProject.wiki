@@ -1,5 +1,5 @@
 # Objective
-Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates
+Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates. Conceptually, shrinkage of variance, is similar to moderated t-test using `limma` package.
 
 # Note
 This model assumes independent varying sigma for different proteins, and shrink the variance estimates.
