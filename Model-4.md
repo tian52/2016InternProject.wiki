@@ -19,7 +19,7 @@ where we shrink the variance estimates by:
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
-![](https://github.com/tian52/2016InternProject/blob/master/Model3/Model%20-%20multiple%20proteins_two%20groups%20-%20varying%20sigma.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model4/Model%20-%20multiple%20proteins_two%20groups%20-%20shrink%20sigma.png)
 The model is:
 ```
 modelstring <- "
