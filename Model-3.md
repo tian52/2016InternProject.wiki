@@ -15,22 +15,23 @@ and precision parameter
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
-![](https://github.com/tian52/2016InternProject/blob/master/Model2/Model%20-%20multiple%20proteins_two%20groups.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model3/Model%20-%20multiple%20proteins_two%20groups%20-%20varying%20sigma.png)
 The model is:
 ```
+modelstring <- "
 model {
     # Model
     for (i in 1:Ntotal) {
         for (j in 1:Mtotal) {
             mu[i, j] <- b[i]*x[j];
-            y[i,j] ~ dnorm(mu[i,j], tau)
+            y[i,j] ~ dnorm(mu[i,j], tau[i])
         }
     }
     # Priors
-    tau <- pow( sigma , -2 );
-    sigma ~ dunif(0,10);
     for(i in 1:Ntotal){
-        b[i] ~ dnorm( 0.0 , 1e-12 )
+        b[i] ~ dnorm( 0.0 , 1e-12 );
+        sigma[i] ~ dunif(0,10);
+        tau[i] <- pow( sigma[i] , -2 );
     }
 }
 ```
@@ -54,11 +55,11 @@ itraq = itraq - rowMeans(itraq)
 # Results
 
 MCMC samples:
-![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model2/MCMC_model2.png)
+![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model3/MCMC_model3.png)
 
 Autocorrelation:
-![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model2/autocorr_model2.png)
+![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model3/autocorr_model3.png)
 
 Gelman-Rubin criterion:
-![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model2/gelman_modle2_1.png)
-![](https://github.com/tian52/2016InternProject/blob/master/Model2/gelman_model2_2.png)
+![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_modle3_1.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_model3_2.png)
