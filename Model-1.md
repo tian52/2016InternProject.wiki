@@ -3,10 +3,10 @@ One protein, two groups. Find the posterior distribution of the difference in me
 
 # Model Description
 To find the posterior distribution of the difference in group means with one protein of two groups, we consider a simple hierarchical model. The proteomics data are modeled as coming from a normal distribution that has mean parameters  
-<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fuction1.png" width="130">  
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function1.png" width="130">  
 and precision parameter
 
-<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fuction2.png" width="120">. 
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function2.png" width="120">. 
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
