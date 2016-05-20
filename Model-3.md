@@ -65,4 +65,4 @@ Gelman-Rubin criterion:
 ![](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_modle3_2.png)
 
 # Code
-The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_testing_mdim_YT2.R)
+The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model3/banova_multiple_testing_mdim_YT3.R)
