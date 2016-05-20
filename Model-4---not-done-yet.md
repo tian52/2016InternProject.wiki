@@ -1,17 +1,21 @@
 # Objective
-Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
+Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates
 
 # Note
-This model assumes independent sigma for different proteins.
+This model assumes independent varying sigma for different proteins, and shrink the variance estimates.
 
 # Model Description
-To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, with varying independent sigma for different proteins, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
+To build the hierarchical model for multiple proteins of two groups and shrink the variance estimates to find the posterior distribution of the difference in group means for each protein, with varying independent sigma for different proteins, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
 
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function3.png" width="130"> 
 
 and precision parameter
 
-<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function4.png" width="120">.
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function4.png" width="120">
+
+where we shrink the variance estimates by:
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function5.png" width="120">
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
@@ -27,11 +31,15 @@ model {
             y[i,j] ~ dnorm(mu[i,j], tau[i])
         }
     }
+    for(i in 1:Ntotal){
+        sigma[i] ~ dunif(min(p[i],q[i]), max(p[i],q[i]));
+        tau[i] <- pow( sigma[i] , -2 );
+    }
     # Priors
     for(i in 1:Ntotal){
         b[i] ~ dnorm( 0.0 , 1e-12 );
-        sigma[i] ~ dunif(0,10);
-        tau[i] <- pow( sigma[i] , -2 );
+        p[i] ~ dunif(0,9.99);
+        q[i] ~ dunif(0,10);
     }
 }
 ```
@@ -55,14 +63,14 @@ itraq = itraq - rowMeans(itraq)
 # Results
 
 MCMC samples:
-![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model3/MCMC_model3.png)
+![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model4/MCMC_model4.png)
 
 Autocorrelation:
-![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model3/autocorr_model3.png)
+![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model4/autocorr_model4.png)
 
 Gelman-Rubin criterion:
-![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_modle3_1.png)
-![](https://github.com/tian52/2016InternProject/blob/master/Model3/gelman_modle3_2.png)
+![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model4/gelman_modle4_1.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model4/gelman_modle4_2.png)
 
 # Code
-The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model3/banova_multiple_testing_mdim_YT3.R)
+The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model3/banova_multiple_testing_mdim_YT4.R)
