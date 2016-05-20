@@ -1,9 +1,11 @@
-To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
+# Objective
+Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
 
 # Note
 This model represents ultimate shrinking of variances since there is only one sigma for all proteins.
 
-# Model Definition
+# Model Description
+To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
 
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fuction3.png" width="130"> 
 
@@ -34,6 +36,22 @@ model {
 ```
 
 Under this model, the MCMC samples and related diagnostics (autocorrelation,  Gelman-Rubin criterion) are plotted as below. Note that only one plot is shown as the sample for autocorrelation.
+
+# Input Data
+Two groups of protein data (in this case we simulated two groups from the same distribution, thus should be no difference) are simulated for each protein (10 in the example) independently under Normal(0, 1) distribution. The mean of each row (represents the mean of one protein) is then deducted from the data points within that row to be sure that the data set is centered around 0.
+
+The code to simulate data is:
+```
+#-- THE DATA.
+#-------------------------------------------------------
+# let's generate iTRAQ-like dataset
+nProt = 10
+nPerExp = 4
+itraq = t(replicate( nProt, rnorm( nPerExp*2 ) ))
+itraq = itraq - rowMeans(itraq)
+```
+
+# Results
 
 MCMC samples:
 ![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model2/MCMC_model2.png)
