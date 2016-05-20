@@ -62,3 +62,6 @@ Autocorrelation:
 Gelman-Rubin criterion:
 ![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model2/gelman_modle2_1.png)
 ![](https://github.com/tian52/2016InternProject/blob/master/Model2/gelman_model2_2.png)
+
+# Code
+The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_testing_mdim_YT2.R)
