@@ -29,7 +29,7 @@ Under this model, the MCMC samples and related diagnostics (autocorrelation,  Ge
 Two groups of protein data are simulated under Normal(0, 1) and Normal(1, 1) distributions, respectively. The mean of all simulated data is then deducted from each simulated data point to be sure that the data set is centered around 0.
 
 The code to simulate data is:
-```
+```r
 #-- THE DATA.
 npercell = 20 # 4 # 8 # 100
 x = c( rep(1, npercell), rep(-1, npercell))
