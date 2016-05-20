@@ -17,6 +17,7 @@ Multiple proteins, two groups. Find the posterior distribution of the difference
 
 ## Checking the models
 * Simulate the dataset of 1000 proteins. Vary amount of proteins showing differential expression. Does the model agree with frequentists approach.
+* Check if the inferred parameters agree with the values used as input for simulation.
 
 ## Resources
 * <http://doingbayesiandataanalysis.blogspot.com/>
