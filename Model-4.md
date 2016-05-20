@@ -15,7 +15,7 @@ and precision parameter
 
 where we shrink the variance estimates by:
 
-<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function5.png" width="120">
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function5.png" width="180">
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
