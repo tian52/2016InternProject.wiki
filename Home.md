@@ -10,7 +10,8 @@ start with the simplest case and ramp up complexity.
 
 ## Models
 * [One protein, two groups](/tian52/2016InternProject/wiki/Model-1)
-* [Multiple proteins, two groups](/tian52/2016InternProject/wiki/Model-2)
+* [Multiple proteins, two groups (one sigma for all proteins)](/tian52/2016InternProject/wiki/Model-2)
+* [Multiple proteins, two groups (varying sigma)](/tian52/2016InternProject/wiki/Model-3)
 * Same as above but with shrinkage of the variance estimates.
 * Same as above and now with additional shrinkage on the effect size (difference in means).
 
