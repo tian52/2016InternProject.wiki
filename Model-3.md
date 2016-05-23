@@ -5,7 +5,7 @@ Multiple proteins, two groups. Find the posterior distribution of the difference
 This model assumes independent sigma for different proteins.
 
 # Model Description
-To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, with varying independent sigma for different proteins, we consider a simple linear regression model. The data are metric values, modeled as coming from a normal distribution that has mean parameters 
+To build the hierarchical model for multiple proteins of two groups and to find the posterior distribution of the difference in group means for each protein, with varying independent sigma for different proteins, we consider a simple linear regression model([Tex](https://github.com/tian52/2016InternProject/blob/master/Model3/Model3.tex))([pdf](https://github.com/tian52/2016InternProject/blob/master/Model3/Model3.pdf)). The data are metric values, modeled as coming from a normal distribution that has mean parameters 
 
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function3.png" width="130"> 
 
