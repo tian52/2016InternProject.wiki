@@ -20,7 +20,7 @@ groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
 
 For each of the 1000 proteins, we simulated 4 replicates under normal distribution (0, 1) for group 1, and 4 replicates under normal distribution (1, 1) for group 2. The code to simulate the data set is:
 
-'''r
+```r
 #-- THE DATA.
 #-------------------------------------------------------
 # let's generate iTRAQ-like dataset
@@ -32,7 +32,7 @@ itraq<-cbind(itraq1,itraq2)
 itraq = itraq - rowMeans(itraq)
 p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
 groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
-'''
+```
 
 # Detect proteins with differential expression levels under a Bayesian framework
 
