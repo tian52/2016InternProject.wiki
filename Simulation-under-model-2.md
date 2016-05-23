@@ -4,7 +4,7 @@
 
 For each of the 1000 proteins, we simulated 8 replicates under normal distribution (0, 1), in which the first four are considered as group 1, and the other 4 replicates are considered as group 2. The code to simulate the data set is:
 
-'''r
+```r
 #-- THE DATA.
 #-------------------------------------------------------
 # let's generate iTRAQ-like dataset
@@ -14,7 +14,7 @@ itraq = t(replicate( nProt, rnorm( nPerExp*2 ) ))
 itraq = itraq - rowMeans(itraq)
 p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
 groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
-'''
+```
 
 * Simulate the dataset of 1000 proteins with different expression patterns in two groups.
 
