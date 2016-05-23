@@ -99,6 +99,6 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 # Code
 
-The source code to simulate 1000 proteins with the same expression pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT2.R)
+The source code to simulate 1000 proteins with the same expression pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT2.R).
 
-The source code to simulate 1000 proteins with different expression patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R)
+The source code to simulate 1000 proteins with different expression patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R).
