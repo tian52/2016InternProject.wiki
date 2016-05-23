@@ -63,7 +63,7 @@ itraq = itraq - rowMeans(itraq)
 # Results
 
 MCMC samples:
-![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model4/MCMC_model4.png)
+![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model4/MCMC-Model4.png)
 
 Autocorrelation:
 ![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model4/autocorr_model4.png)
