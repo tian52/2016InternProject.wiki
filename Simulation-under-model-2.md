@@ -61,4 +61,27 @@ cat("There are ",unequalPerc," % proteins detected to have unequal expression le
 cat("The proteins with unequal expression levels in two groups are: ", prUnequal)
 ```
 
+# Detect proteins with differential expression levels by T-test
 
+We used traditional frequentists approach (T-test) to identify the proteins with different expression levels. The code to run the t-test is:
+
+```r
+#frequentists approach(t-test)
+library(genefilter)
+itraqm<-as.matrix(itraq)
+groupDefsv <- as.factor(groupDefs)
+tTest<-rowttests(itraqm, groupDefsv, tstatOnly = FALSE)
+tTestunequal <-tTest[tTest[,3]<0.05,]
+TprUnequal <- as.numeric(row.names(tTestunequal))
+commenPr <- intersect(TprUnequal,prUnequal)
+tTestunequal
+```
+
+Note that we also give the intersection of the proteins detected by Bayesian approach and that detected by T-test, in order to see whether these two methods agree with each other.
+
+# Results
+
+* Simulate the dataset of 1000 proteins with the same expression pattern in two groups.
+
+
+* Simulate the dataset of 1000 proteins with different expression patterns in two groups.
