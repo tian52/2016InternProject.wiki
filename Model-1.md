@@ -2,7 +2,7 @@
 One protein, two groups. Find the posterior distribution of the difference in means.
 
 # Model Description
-To find the posterior distribution of the difference in group means with one protein of two groups, we consider a simple hierarchical model. The proteomics data are modeled as coming from a normal distribution that has mean parameters  
+To find the posterior distribution of the difference in group means with one protein of two groups, we consider a simple hierarchical model([Tex](https://github.com/tian52/2016InternProject/blob/master/Model1/Model1.tex))([pdf](https://github.com/tian52/2016InternProject/blob/master/Model1/Model1.pdf)). The proteomics data are modeled as coming from a normal distribution that has mean parameters  
 <img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function1.png" width="130">  
 and precision parameter
 
