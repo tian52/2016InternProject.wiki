@@ -9,11 +9,11 @@ accurate statistical analysis of complex proteomics data. The flow of summer pro
 start with the simplest case and ramp up complexity.
 
 ## Models
-* [One protein, two groups](/tian52/2016InternProject/wiki/Model-1)
-* [Multiple proteins, two groups (one sigma for all proteins)](/tian52/2016InternProject/wiki/Model-2)
-* [Multiple proteins, two groups (varying sigma)](/tian52/2016InternProject/wiki/Model-3)
-* [Multiple proteins, two groups (varying sigma with shrinkage of the variance estimates)](/tian52/2016InternProject/wiki/Model-4)
-* Same as above and now with additional shrinkage on the effect size (difference in means).
+1. [One protein, two groups](/tian52/2016InternProject/wiki/Model-1)
+2. [Multiple proteins, two groups (one sigma for all proteins)](/tian52/2016InternProject/wiki/Model-2)
+3. [Multiple proteins, two groups (varying sigma)](/tian52/2016InternProject/wiki/Model-3)
+4. [Multiple proteins, two groups (varying sigma with shrinkage of the variance estimates)](/tian52/2016InternProject/wiki/Model-4)
+5. Same as above and now with additional shrinkage on the effect size (difference in means).
 
 ## Checking the models
 **Simulate the dataset of 1000 proteins to test our model. Vary amount of proteins showing differential expression. Does the model agree with frequentists approach.**
