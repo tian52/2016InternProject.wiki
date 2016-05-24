@@ -157,7 +157,7 @@ tTestunequal
 
 Note that we also give the intersection of the proteins detected by Bayesian approach and that detected by T-test, in order to see whether these two methods agree with each other.
 
-### Results
+### Simulation results
 
 **Simulate the dataset of 1000 proteins with the same expression pattern in two groups.**
 
