@@ -26,4 +26,5 @@ start with the simplest case and ramp up complexity.
 
 ## Resources
 * <http://doingbayesiandataanalysis.blogspot.com/>
+* <http://www.indiana.edu/~kruschke/DoingBayesianDataAnalysis/Programs/>
 * [list of exemplary github wikis](https://github.com/showcases/projects-with-great-wikis)
