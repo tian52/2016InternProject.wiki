@@ -83,15 +83,15 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 ### Simulate the dataset of 1000 proteins with the same expression pattern in two groups.
 
-* The Bayesian approach using Model 2 detected 7.5% proteins with varying expression levels.
+* The Bayesian approach using Model 3 detected 6.1% proteins with varying expression levels.
 
 * T-test detected 5.7% proteins with varying expression levels.
 
-* There are 3.9% proteins are detected by both methods.
+* There are 5.7% proteins are detected by both methods.
 
 ### Simulate the dataset of 1000 proteins with different expression patterns in two groups.
 
-* The Bayesian approach using Model 2 detected 34.2% proteins with varying expression levels.
+* The Bayesian approach using Model 3 detected 34.2% proteins with varying expression levels.
 
 * T-test detected 22.7% proteins with varying expression levels.
 
@@ -99,6 +99,6 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 # Code
 
-The source code to simulate 1000 proteins with the same expression pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT2.R).
+The source code to simulate 1000 proteins with the same expression pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT3.R).
 
-The source code to simulate 1000 proteins with different expression patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R).
+The source code to simulate 1000 proteins with different expression patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT3.R).
