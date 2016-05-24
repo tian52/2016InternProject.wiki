@@ -1,6 +1,6 @@
 # Data Simulation
 
-### Simulate the dataset of 1000 proteins with the same expression pattern in two groups.
+### Simulate the dataset of 1000 proteins with the same mean abundance levels in two groups.
 
 For each of the 1000 proteins, we simulated 8 replicates under normal distribution (0, 1), in which the first four are considered as group 1, and the other 4 replicates are considered as group 2. The code to simulate the data set is:
 
