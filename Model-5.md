@@ -1,0 +1,203 @@
+1. [Objective](Model-5#objective)
+2. [Note](Model-5#note)
+3. [Model Description](Model-5#model-description)
+4. [Input data](Model-5#input-data)
+5. [Results](Model-5#results)
+6. [Code](Model-5#code)
+7. [Simulation](Model-5#simulation)
+    * [Simulate data](Model-5#simulate-data)
+    * [Bayesian Method](Model-5#detect-proteins-with-differential-expression-levels-under-a-bayesian-framework)
+    * [T-test(not adjusted)](Model-5#detect-proteins-with-differential-expression-levels-by-t-test)
+    * [Simulation results](Model-5#simulation-results)
+    * [Simulation code](Model-5#simulation-code)
+
+# Objective
+Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates. Conceptually, shrinkage of variance, is similar to moderated t-test using `limma` package. Besides, this model also considers the shrinkage of the effective size.
+
+# Note
+This model assumes independent varying sigma for different proteins, and shrink the variance estimates and the effective size.
+
+# Model Description
+To build the hierarchical model for multiple proteins of two groups and shrink the variance estimates and the effective size to find the posterior distribution of the difference in group means for each protein, with varying independent sigma for different proteins, we consider a simple linear regression model([Tex](https://github.com/tian52/2016InternProject/blob/master/Model5/Model5.tex))([pdf](https://github.com/tian52/2016InternProject/blob/master/Model5/Model5.pdf)). The data are metric values, modeled as coming from a normal distribution that has mean parameters 
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function3.png" width="130"> 
+
+and precision parameter
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function4.png" width="120">
+
+where we shrink the variance estimates by:
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function5.png" width="180">
+
+Also we shrink the effective size by:
+
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function6.png" width="180">
+
+Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
+
+![](https://github.com/tian52/2016InternProject/blob/master/Model5/Model%20-%20multiple%20proteins_two%20groups%20-%20shrink%20sigma%20an%20b.png)
+The model is:
+```
+modelstring <- "
+model {
+# Model
+for (i in 1:Ntotal) {
+for (j in 1:Mtotal) {
+mu[i, j] <- b[i]*x[j];
+y[i,j] ~ dnorm(mu[i,j], tau[i])
+}
+}
+for(i in 1:Ntotal){
+sigma[i] ~ dunif(L[i], R[i]);
+tau[i] <- pow( sigma[i] , -2 );
+b[i] ~ dnorm( 0.0 , T[i] );
+}
+# Priors
+for(i in 1:Ntotal){
+T[i] ~ dgamma(0.001, 0.001); # mode=0.1,sd=10.0
+L[i] ~ dunif(0,10); # left
+width[i] ~ dunif(0,10); # width of uniform dist
+R[i] <- L[i] + width[i]
+}
+}
+"
+```
+
+Under this model, the MCMC samples and related diagnostics (autocorrelation,  Gelman-Rubin criterion) are plotted as below. Note that only one plot is shown as the sample for autocorrelation.
+
+# Input Data
+Two groups of protein data (in this case we simulated two groups from the same distribution, thus should be no difference) are simulated for each protein (10 in the example) independently under Normal(0, 1) distribution. The mean of each row (represents the mean of one protein) is then subtracted from the data points within that row to be sure that the data set is centered around 0.
+
+The code to simulate data is:
+```r
+#-- THE DATA.
+#-------------------------------------------------------
+# let's generate iTRAQ-like dataset
+nProt = 10
+nPerExp = 4
+itraq = t(replicate( nProt, rnorm( nPerExp*2 ) ))
+itraq = itraq - rowMeans(itraq)
+```
+
+# Results
+
+MCMC samples:
+![MCMC samples](https://github.com/tian52/2016InternProject/blob/master/Model5/MCMC-Model5.png)
+
+Autocorrelation:
+![Autocorrelation](https://github.com/tian52/2016InternProject/blob/master/Model5/autocorr_model5.png)
+
+Gelman-Rubin criterion:
+![Gelman-Rubin criterion](https://github.com/tian52/2016InternProject/blob/master/Model5/gelman_modle5_1.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model5/gelman_modle5_2.png)
+
+# Code
+The source code of this model and execution can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model5/banova_multiple_testing_mdim_YT5.R)
+
+# Simulation
+
+### Simulate data
+
+**Simulate the dataset of 1000 proteins with the same expression pattern in two groups.**
+
+For each of the 1000 proteins, we simulated 8 replicates under normal distribution (0, 1), in which the first four are considered as group 1, and the other 4 replicates are considered as group 2. The code to simulate the data set is:
+
+```r
+#-- THE DATA.
+#-------------------------------------------------------
+# let's generate iTRAQ-like dataset
+nProt = 1000
+nPerExp = 4
+itraq = t(replicate( nProt, rnorm( nPerExp*2 ) ))
+itraq = itraq - rowMeans(itraq)
+p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
+groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
+```
+
+**Simulate the dataset of 1000 proteins with different expression patterns in two groups.
+
+For each of the 1000 proteins, we simulated 4 replicates under normal distribution (0, 1) for group 1, and 4 replicates under normal distribution (1, 1) for group 2. The code to simulate the data set is:
+
+```r
+#-- THE DATA.
+#-------------------------------------------------------
+# let's generate iTRAQ-like dataset
+nProt = 1000
+nPerExp = 4
+itraq1 = t(replicate( nProt, rnorm( nPerExp ) ))
+itraq2 = t(replicate( nProt, rnorm( nPerExp, 1, 1 ) ))
+itraq<-cbind(itraq1,itraq2)
+itraq = itraq - rowMeans(itraq)
+p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
+groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
+```
+
+### Detect proteins with differential expression levels under a Bayesian framework
+
+Model 2 is used to detect the different expression levels between two groups for each protein. In this simulation, we use 95% HDI to evaluate the performance of the model. If the 95% HDI does not include 0, we conclude that the protein have different expression level between two groups. We calculated the percentage of proteins that have different expression levels, and we also recorded the name of each protein that are concluded to express differently in two groups. HDI function is shown [here](https://github.com/tian52/2016InternProject/blob/master/HDIofMCMC.R). The code to calculate the HDI and to detect the proteins with unequal expression levels is:
+
+```r
+source("HDIofMCMC.R")
+credMass <- 0.95
+HDI <- data.frame(-1, 1)
+samplev <- data.frame(c(rep(0,20000)), 1:nProt)
+for (i in 1:nProt) {
+  samplev[,i] <- unlist(codaSamples[,i])
+  HDI[i,] = HDIofMCMC( samplev[,i] , credMass )
+}
+# Report the cases that the 95% HDI does not contain 0
+count <-0 
+prUnequal <- {}
+for (i in 1:nProt) {
+  if (HDI[i,1]>0||HDI[i,2]<0) {
+    count = count+1;
+    prUnequal <- {c(prUnequal,i)};
+  }
+}
+unequalPerc <- count/nProt*100  
+cat("There are ",unequalPerc," % proteins detected to have unequal expression levels in two groups.")
+cat("The proteins with unequal expression levels in two groups are: ", prUnequal)
+```
+
+### Detect proteins with differential expression levels by T-test
+
+We used traditional frequentists approach (T-test) to identify the proteins with different expression levels. The code to run the t-test is:
+
+```r
+#frequentists approach(t-test)
+library(genefilter)
+itraqm<-as.matrix(itraq)
+groupDefsv <- as.factor(groupDefs)
+tTest<-rowttests(itraqm, groupDefsv, tstatOnly = FALSE)
+tTestunequal <-tTest[tTest[,3]<0.05,]
+TprUnequal <- as.numeric(row.names(tTestunequal))
+commenPr <- intersect(TprUnequal,prUnequal)
+tTestunequal
+```
+
+Note that we also give the intersection of the proteins detected by Bayesian approach and that detected by T-test, in order to see whether these two methods agree with each other.
+
+### Simulation results
+
+**Simulate the dataset of 1000 proteins with the same expression pattern in two groups.
+
+* The Bayesian approach using Model 2 detected 0% proteins with varying expression levels.
+
+* T-test detected 5.7% proteins with varying expression levels.
+
+* There are 0% proteins are detected by both methods.
+
+**Simulate the dataset of 1000 proteins with different expression patterns in two groups.
+
+* The Bayesian approach using Model 2 detected 19.2% proteins with varying expression levels.
+
+* T-test detected 22.7% proteins with varying expression levels.
+
+* There are 19.2% proteins are detected by both methods.
+
+### Simulation code
+
+The source code to simulate 1000 proteins with the same expression pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model5/banova_multiple_simulation_no_diff_mdim_YT5.R).
+
+The source code to simulate 1000 proteins with different expression patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model5/banova_multiple_simulation_diff_mdim_YT5.R).
