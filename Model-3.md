@@ -1,3 +1,16 @@
+1. [Objective](Model-3#objective)
+2. [Note](Model-3#note)
+3. [Model Description](Model-3#model-description)
+4. [Input data](Model-3#input-data)
+5. [Results](Model-3#results)
+6. [Code](Model-3#code)
+7. [Simulation](Model-3#simulation)
+    * [Simulate data](Model-3#simulate-data)
+    * [Bayesian Method](Model-3#detect-proteins-with-differential-expression-levels-under-a-bayesian-framework)
+    * [T-test(not adjusted)](Model-3#detect-proteins-with-differential-expression-levels-by-t-test)
+    * [Simulation results](Model-3#simulation-results)
+    * [Simulation code](Model-3#simulation-code)
+
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
 
