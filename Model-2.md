@@ -1,6 +1,10 @@
 1. [Objective](Model-2#objective)
-2. [Objective](#Objective)
-3. [Code](Model-2#code)
+2. [Note](Model-2#note)
+3. [Model Description](Model-2#model-description)
+4. [Input data](Model-2#input-data)
+5. [Results](Model-2#results)
+6. [Code](Model-2#code)
+7. [Simulation](Model-2#simulation)
 
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
