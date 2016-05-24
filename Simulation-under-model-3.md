@@ -91,11 +91,11 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 ### Simulate the dataset of 1000 proteins with different expression patterns in two groups.
 
-* The Bayesian approach using Model 3 detected 34.2% proteins with varying expression levels.
+* The Bayesian approach using Model 3 detected 23% proteins with varying expression levels.
 
 * T-test detected 22.7% proteins with varying expression levels.
 
-* There are 19.7% proteins are detected by both methods.
+* There are 22.5% proteins are detected by both methods.
 
 # Code
 
