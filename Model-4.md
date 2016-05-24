@@ -1,3 +1,16 @@
+1. [Objective](Model-4#objective)
+2. [Note](Model-4#note)
+3. [Model Description](Model-4#model-description)
+4. [Input data](Model-4#input-data)
+5. [Results](Model-4#results)
+6. [Code](Model-4#code)
+7. [Simulation](Model-4#simulation)
+    * [Simulate data](Model-4#simulate-data)
+    * [Bayesian Method](Model-4#detect-proteins-with-differential-expression-levels-under-a-bayesian-framework)
+    * [T-test(not adjusted)](Model-4#detect-proteins-with-differential-expression-levels-by-t-test)
+    * [Simulation results](Model-4#simulation-results)
+    * [Simulation code](Model-4#simulation-code)
+
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates. Conceptually, shrinkage of variance, is similar to moderated t-test using `limma` package.
 
