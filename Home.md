@@ -20,6 +20,7 @@ start with the simplest case and ramp up complexity.
 
 * [Simulate the dataset of 1000 proteins under model 2.](https://github.com/tian52/2016InternProject/wiki/Simulation-under-model-2) 
 * [Simulate the dataset of 1000 proteins under model 3.](https://github.com/tian52/2016InternProject/wiki/Simulation-under-model-3) 
+* [Simulate the dataset of 1000 proteins under model 4.](https://github.com/tian52/2016InternProject/wiki/Simulation-under-model-4) 
 
 **Check if the inferred parameters agree with the values used as input for simulation.**
 
