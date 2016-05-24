@@ -16,11 +16,12 @@ start with the simplest case and ramp up complexity.
 * Same as above and now with additional shrinkage on the effect size (difference in means).
 
 ## Checking the models
-* Simulate the dataset of 1000 proteins to test our model. Vary amount of proteins showing differential expression. Does the model agree with frequentists approach.
+### Simulate the dataset of 1000 proteins to test our model. Vary amount of proteins showing differential expression. Does the model agree with frequentists approach.
 
-[Simulate the dataset of 1000 proteins under model 2.](https://github.com/tian52/2016InternProject/wiki/Simulation-under-model-2) 
+* [Simulate the dataset of 1000 proteins under model 2.](https://github.com/tian52/2016InternProject/wiki/Simulation-under-model-2) 
+* [Simulate the dataset of 1000 proteins under model 3.](https://github.com/tian52/2016InternProject/wiki/Simulation-under-model-3) 
 
-* Check if the inferred parameters agree with the values used as input for simulation.
+### Check if the inferred parameters agree with the values used as input for simulation.
 
 ## Resources
 * <http://doingbayesiandataanalysis.blogspot.com/>
