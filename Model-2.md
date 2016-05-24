@@ -1,6 +1,6 @@
 1. [Objective](#Objective)
 2. [Objective](#Objective)
-3. [Code](# Code)
+3. [Code](#Header6)
 
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
