@@ -32,11 +32,11 @@ where we shrink the variance estimates by:
 
 Also we shrink the effective size by:
 
-<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fun6.png" width="180">
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fun6.png" width="280">
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
-![](https://github.com/tian52/2016InternProject/blob/master/Model5/Model%20-%20multiple%20proteins_two%20groups%20-%20shrink%20sigma%20an%20b.png)
+![](https://github.com/tian52/2016InternProject/blob/master/Model5/Model%20-%20multiple%20proteins_two%20groups%20-%20shrink%20sigma%20and%20b.png)
 The model is:
 ```
 modelstring <- "
