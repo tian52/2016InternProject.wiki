@@ -138,6 +138,7 @@ itraq = itraq - rowMeans(itraq)
 p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
 groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
 ```
+
 ### Detect proteins with differential abundance levels under a Bayesian framework
 
 Model 2 is used to detect the different abundance levels between two groups for each protein. In this simulation, we use 95% HDI to evaluate the performance of the model. If the 95% HDI does not include 0, we conclude that the protein have different abundance level between two groups. We calculated the percentage of proteins that have different abundance levels, and we also recorded the name of each protein that are concluded to express differently in two groups. HDI function is shown [here](https://github.com/tian52/2016InternProject/blob/master/HDIofMCMC.R). The code to calculate the HDI and to detect the proteins with unequal abundance levels is:
