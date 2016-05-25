@@ -9,7 +9,7 @@
     * [Bayesian Method](Model-2#detect-proteins-with-differential-abundance-levels-under-a-bayesian-framework)
     * [T-test(not adjusted)](Model-2#detect-proteins-with-differential-abundance-levels-by-t-test)
     * [Simulation results](Model-2#simulation-results)
-    * [Simulation code](Model-2#simulation-code)
+    * [Simulation code](Model-2#simulation-code) 
 
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
@@ -200,6 +200,14 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 * T-test detected 22.7% proteins with varying abundance levels.
 
 * There are 19.7% proteins are detected by both methods.
+
+**Simulate the dataset of 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level.**
+
+When m = 20.
+
+* The Bayesian approach using Model 2 detected 81 proteins with varying abundance levels, 7 out of 20 true different proteins are detected (8 9 10 11 12 15 19).
+
+* T-test detected 61 proteins with varying abundance levels, 5 out of 20 true different proteins are detected (8 9 12 15 19).
 
 ### Simulation code
 
