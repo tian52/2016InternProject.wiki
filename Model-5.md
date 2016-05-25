@@ -180,7 +180,7 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 ### Simulation results
 
-**Simulate the dataset of 1000 proteins with the same abundance pattern in two groups.
+**Simulate the dataset of 1000 proteins with the same abundance pattern in two groups.**
 
 * The Bayesian approach using Model 2 detected 0% proteins with varying abundance levels.
 
@@ -188,7 +188,7 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 * There are 0% proteins are detected by both methods.
 
-**Simulate the dataset of 1000 proteins with different abundance patterns in two groups.
+**Simulate the dataset of 1000 proteins with different abundance patterns in two groups.**
 
 * The Bayesian approach using Model 2 detected 2.1% proteins with varying abundance levels.
 
