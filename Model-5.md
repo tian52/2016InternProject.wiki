@@ -32,7 +32,7 @@ where we shrink the variance estimates by:
 
 Also we shrink the effective size by:
 
-<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/function6.png" width="180">
+<img src="https://github.com/tian52/2016InternProject/blob/master/wiki/fun6.png" width="180">
 
 Note that the intercept in this model is set to 0. The priors on the slope parameters are normal distributed, and the prior on the precision is uniform, as shown in the figure below.
 
