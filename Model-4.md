@@ -215,7 +215,7 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 When m = 20.
 
-* The Bayesian approach using Model 2 detected 45 proteins with varying abundance levels, 5 out of 20 true different proteins are detected (8 9 12 15 19).
+* The Bayesian approach using Model 4 detected 45 proteins with varying abundance levels, 5 out of 20 true different proteins are detected (8 9 12 15 19).
 
 * T-test detected 61 proteins with varying abundance levels, 5 out of 20 true different proteins are detected (8 9 12 15 19).
 
