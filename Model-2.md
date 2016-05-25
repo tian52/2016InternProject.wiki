@@ -6,8 +6,8 @@
 6. [Code](Model-2#code)
 7. [Simulation](Model-2#simulation)
     * [Simulate data](Model-2#simulate-data)
-    * [Bayesian Method](Model-2#detect-proteins-with-differential-expression-levels-under-a-bayesian-framework)
-    * [T-test(not adjusted)](Model-2#detect-proteins-with-differential-expression-levels-by-t-test)
+    * [Bayesian Method](Model-2#detect-proteins-with-differential-abundance-levels-under-a-bayesian-framework)
+    * [T-test(not adjusted)](Model-2#detect-proteins-with-differential-abundance-levels-by-t-test)
     * [Simulation results](Model-2#simulation-results)
     * [Simulation code](Model-2#simulation-code)
 
@@ -99,7 +99,7 @@ p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.v
 groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
 ```
 
-**Simulate the dataset of 1000 proteins with different expression patterns in two groups.**
+**Simulate the dataset of 1000 proteins with different mean abundance patterns in two groups.**
 
 For each of the 1000 proteins, we simulated 4 replicates under normal distribution (0, 1) for group 1, and 4 replicates under normal distribution (1, 1) for group 2. The code to simulate the data set is:
 
@@ -117,9 +117,30 @@ p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.v
 groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
 ```
 
-### Detect proteins with differential expression levels under a Bayesian framework
+**Simulate the dataset of 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level.**
 
-Model 2 is used to detect the different expression levels between two groups for each protein. In this simulation, we use 95% HDI to evaluate the performance of the model. If the 95% HDI does not include 0, we conclude that the protein have different expression level between two groups. We calculated the percentage of proteins that have different expression levels, and we also recorded the name of each protein that are concluded to express differently in two groups. HDI function is shown [here](https://github.com/tian52/2016InternProject/blob/master/HDIofMCMC.R). The code to calculate the HDI and to detect the proteins with unequal expression levels is:
+For m proteins, we simulated 4 replicates under normal distribution (0, 1) for group 1, and 4 replicates under normal distribution (1, 1) for group 2. For (1000 - m) proteins, we simulated 8 replicates under normal distribution (0, 1). The code to simulate the data set is:
+
+```r
+#-- THE DATA.
+#-------------------------------------------------------
+# let's generate iTRAQ-like dataset
+nProt = 1000
+diffProt = 20
+nPerExp = 4
+sameProt = nProt - diffProt
+itraq1 = t(replicate( diffProt, rnorm( nPerExp ) ))
+itraq2 = t(replicate( diffProt, rnorm( nPerExp, 1, 1 ) ))
+itraqdiff<-cbind(itraq1,itraq2)
+itraqsame = t(replicate( sameProt, rnorm( nPerExp*2 ) ))
+itraq <- rbind(itraqdiff,itraqsame)
+itraq = itraq - rowMeans(itraq)
+p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
+groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
+```
+### Detect proteins with differential abundance levels under a Bayesian framework
+
+Model 2 is used to detect the different abundance levels between two groups for each protein. In this simulation, we use 95% HDI to evaluate the performance of the model. If the 95% HDI does not include 0, we conclude that the protein have different abundance level between two groups. We calculated the percentage of proteins that have different abundance levels, and we also recorded the name of each protein that are concluded to express differently in two groups. HDI function is shown [here](https://github.com/tian52/2016InternProject/blob/master/HDIofMCMC.R). The code to calculate the HDI and to detect the proteins with unequal abundance levels is:
 
 ```r
 source("HDIofMCMC.R")
@@ -140,13 +161,13 @@ for (i in 1:nProt) {
   }
 }
 unequalPerc <- count/nProt*100  
-cat("There are ",unequalPerc," % proteins detected to have unequal expression levels in two groups.")
-cat("The proteins with unequal expression levels in two groups are: ", prUnequal)
+cat("There are ",unequalPerc," % proteins detected to have unequal abundance levels in two groups.")
+cat("The proteins with unequal abundance levels in two groups are: ", prUnequal)
 ```
 
-### Detect proteins with differential expression levels by T-test
+### Detect proteins with differential abundance levels by T-test
 
-We used traditional frequentists approach (T-test) to identify the proteins with different expression levels. The code to run the t-test is:
+We used traditional frequentists approach (T-test) to identify the proteins with different abundance levels. The code to run the t-test is:
 
 ```r
 #frequentists approach(t-test)
@@ -164,24 +185,24 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 ### Simulation results
 
-**Simulate the dataset of 1000 proteins with the same expression pattern in two groups.**
+**Simulate the dataset of 1000 proteins with the same abundance pattern in two groups.**
 
-* The Bayesian approach using Model 2 detected 7.5% proteins with varying expression levels.
+* The Bayesian approach using Model 2 detected 7.5% proteins with varying abundance levels.
 
-* T-test detected 5.7% proteins with varying expression levels.
+* T-test detected 5.7% proteins with varying abundance levels.
 
 * There are 3.9% proteins are detected by both methods.
 
-**Simulate the dataset of 1000 proteins with different expression patterns in two groups.**
+**Simulate the dataset of 1000 proteins with different abundance patterns in two groups.**
 
-* The Bayesian approach using Model 2 detected 34.2% proteins with varying expression levels.
+* The Bayesian approach using Model 2 detected 34.2% proteins with varying abundance levels.
 
-* T-test detected 22.7% proteins with varying expression levels.
+* T-test detected 22.7% proteins with varying abundance levels.
 
 * There are 19.7% proteins are detected by both methods.
 
 ### Simulation code
 
-The source code to simulate 1000 proteins with the same expression pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT2.R).
+The source code to simulate 1000 proteins with the same abundance pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT2.R).
 
-The source code to simulate 1000 proteins with different expression patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R).
+The source code to simulate 1000 proteins with different abundance patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R).
