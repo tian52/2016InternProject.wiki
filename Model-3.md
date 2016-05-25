@@ -118,6 +118,28 @@ p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.v
 groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
 ```
 
+**Simulate the dataset of 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level.**
+
+For m proteins, we simulated 4 replicates under normal distribution (0, 1) for group 1, and 4 replicates under normal distribution (1, 1) for group 2. For (1000 - m) proteins, we simulated 8 replicates under normal distribution (0, 1). The code to simulate the data set is:
+
+```r
+#-- THE DATA.
+#-------------------------------------------------------
+# let's generate iTRAQ-like dataset
+nProt = 1000
+diffProt = 20
+nPerExp = 4
+sameProt = nProt - diffProt
+itraq1 = t(replicate( diffProt, rnorm( nPerExp ) ))
+itraq2 = t(replicate( diffProt, rnorm( nPerExp, 1, 1 ) ))
+itraqdiff<-cbind(itraq1,itraq2)
+itraqsame = t(replicate( sameProt, rnorm( nPerExp*2 ) ))
+itraq <- rbind(itraqdiff,itraqsame)
+itraq = itraq - rowMeans(itraq)
+p.vals = apply( itraq, 1, function(x) {t.test(x[1:nPerExp], x[-(1:nPerExp)])$p.value})
+groupDefs = c( rep(-1,nPerExp), rep(+1, nPerExp) )
+```
+
 ### Detect proteins with differential abundance levels under a Bayesian framework
 
 Model 2 is used to detect the different abundance levels between two groups for each protein. In this simulation, we use 95% HDI to evaluate the performance of the model. If the 95% HDI does not include 0, we conclude that the protein have different abundance level between two groups. We calculated the percentage of proteins that have different abundance levels, and we also recorded the name of each protein that are concluded to express differently in two groups. HDI function is shown [here](https://github.com/tian52/2016InternProject/blob/master/HDIofMCMC.R). The code to calculate the HDI and to detect the proteins with unequal abundance levels is:
@@ -181,8 +203,18 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 
 * There are 22.5% proteins are detected by both methods.
 
+**Simulate the dataset of 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level.**
+
+When m = 20.
+
+* The Bayesian approach using Model 2 detected 65 proteins with varying abundance levels, 5 out of 20 true different proteins are detected (8 9 12 15 19).
+
+* T-test detected 61 proteins with varying abundance levels, 5 out of 20 true different proteins are detected (8 9 12 15 19).
+
 ### Simulation code
 
 The source code to simulate 1000 proteins with the same abundance pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT3.R).
 
 The source code to simulate 1000 proteins with different abundance patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT3.R).
+
+The source code to simulate 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level, and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model3/banova_multiple_simulation_partial_diff_mdim_YT3.R).
