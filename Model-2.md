@@ -214,3 +214,5 @@ When m = 20.
 The source code to simulate 1000 proteins with the same abundance pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_no_diff_mdim_YT2.R).
 
 The source code to simulate 1000 proteins with different abundance patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R).
+
+The source code to simulate 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level, and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_partial_diff_mdim_YT2.R).
