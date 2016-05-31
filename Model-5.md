@@ -201,3 +201,11 @@ Note that we also give the intersection of the proteins detected by Bayesian app
 The source code to simulate 1000 proteins with the same abundance pattern in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model5/banova_multiple_simulation_no_diff_mdim_YT5.R).
 
 The source code to simulate 1000 proteins with different abundance patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model5/banova_multiple_simulation_diff_mdim_YT5.R).
+
+### Test different priors for gamma distribution
+
+All tests contain 950 "same" proteins (all simulated from N(0,1)) and 50 "different" proteins (half of them simulated from N(2,1)). T-test detect 88 different proteins, 34 of them are correct.
+
+Below are the results for model 5. The first number is the true positive. The second number is the total protein detected to be "different".
+
+*Gamma()
