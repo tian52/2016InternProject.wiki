@@ -208,7 +208,7 @@ All tests contain 950 "same" proteins (all simulated from N(0,1)) and 50 "differ
 
 Below are the results for model 5. The first number is the true positive. The second number is the total protein detected to be "different".
 
-* Gamma(1,0.01)       1   1
+* Gamma(1,0.01)       1    1
 * Gamma(1,0.001)      0   0
 * Gamma(0.001,0.001)  1   1
 * Gamma(0.01,0.001)   1   1
