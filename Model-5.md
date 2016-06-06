@@ -10,7 +10,8 @@
     * [T-test(not adjusted)](Model-5#detect-proteins-with-differential-abundance-levels-by-t-test)
     * [Simulation results](Model-5#simulation-results)
     * [Simulation code](Model-5#simulation-code)
-
+    * [Check parameters](Model-5#check-parameters)
+ 
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates. Conceptually, shrinkage of variance, is similar to moderated t-test using `limma` package. Besides, this model also considers the shrinkage of the effective size.
 
@@ -220,3 +221,8 @@ Below are the results for model 5. The first number is the true positive. The se
 * Gamma(0.05,0.1)     17  37
 * Gamma(0.05,0.05)    15  29
 * Gamma(0.1,0.05)     13  27
+
+### Check parameters
+
+* Standard deviation of the group means in the simulated data set: 0.413.
+* Standard deviation of the means of posterior betas: 0.376
