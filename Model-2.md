@@ -10,6 +10,8 @@
     * [T-test(not adjusted)](Model-2#detect-proteins-with-differential-abundance-levels-by-t-test)
     * [Simulation results](Model-2#simulation-results)
     * [Simulation code](Model-2#simulation-code) 
+    * [Check parameters](Model-2#check-parameters)
+
 
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein.
@@ -217,3 +219,8 @@ The source code to simulate 1000 proteins with the same abundance pattern in two
 The source code to simulate 1000 proteins with different abundance patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_diff_mdim_YT2.R).
 
 The source code to simulate 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level, and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model2/banova_multiple_simulation_partial_diff_mdim_YT2.R).
+
+### Check parameters
+
+* Standard deviation of the group means in the simulated data set: 0.3686.
+* Standard deviation of the means of posterior betas: 0.3686.
