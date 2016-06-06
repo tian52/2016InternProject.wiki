@@ -10,6 +10,7 @@
     * [T-test(not adjusted)](Model-4#detect-proteins-with-differential-abundance-levels-by-t-test)
     * [Simulation results](Model-4#simulation-results)
     * [Simulation code](Model-4#simulation-code)
+    * [Check parameters](Model-4#check-parameters)
 
 # Objective
 Multiple proteins, two groups. Find the posterior distribution of the difference in means for each protein with varying sigma to shrink the variance estimates. Conceptually, shrinkage of variance, is similar to moderated t-test using `limma` package.
@@ -226,3 +227,8 @@ The source code to simulate 1000 proteins with the same abundance pattern in two
 The source code to simulate 1000 proteins with different abundance patterns in two groups and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model4/banova_multiple_simulation_diff_mdim_YT4.R).
 
 The source code to simulate 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level, and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model4/banova_multiple_simulation_partial_diff_mdim_YT4.R).
+
+### Check parameters
+
+* Standard deviation of the group means in the simulated data set: 
+* Standard deviation of the means of posterior betas: 
