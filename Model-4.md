@@ -230,5 +230,5 @@ The source code to simulate 1000 proteins, in which m proteins have different me
 
 ### Check parameters
 
-* Standard deviation of the group means in the simulated data set: 
-* Standard deviation of the means of posterior betas: 
+* Standard deviation of the group means in the simulated data set: 0.3685.
+* Standard deviation of the means of posterior betas: 0.3686.
