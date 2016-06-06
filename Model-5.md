@@ -224,5 +224,5 @@ Below are the results for model 5. The first number is the true positive. The se
 
 ### Check parameters
 
-* Standard deviation of the group means in the simulated data set: 0.3685.
-* Standard deviation of the means of posterior betas: 0.3685
+* Standard deviation of the group means in the simulated data set:
+* Standard deviation of the means of posterior betas: 
