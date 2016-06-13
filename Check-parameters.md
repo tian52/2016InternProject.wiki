@@ -62,7 +62,7 @@ simusigma <- sd(groupmeandiff)
 Note that for the simulated data, there is only one b for each protein, and the simusigma is calculated across 100 proteins. To check this in the MCMC samples, we also calculated the means of b (across 2000 samples) for each protein, and then get the st.dev of these means (here we calculate the means first, and then get the st.dev). 
 
 ```R
-> sd(colMeans(betas[1:2000,]))
+> sd(colMeans(betas))
 [1] 0.09526914
 ```
 
