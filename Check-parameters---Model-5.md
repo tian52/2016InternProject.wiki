@@ -76,30 +76,13 @@ hist(colMeans(betas[1:2000,]))
 ![](https://github.com/tian52/2016InternProject/blob/master/Model5/groupmeandiff.png)
 ![](https://github.com/tian52/2016InternProject/blob/master/Model5/posteriorB.png)
 
-It is easy to see that after shrinkage, the values of b are shrunk to about 1/4 of the simulated values of b. Let **b** denotes the vector of 100 simulated values of b, suppose after shrinkage, the posterior distribution becomes k**b**, where k is a constant showing the shrinkage level. Thus:
-
-sd(k**b**) = (Var(k**b**))^0.5 = (k^2*Var(**b**))^0.5 = k(Var(**b**))^0.5 = k*sd(**b**)
-
-In our case, k is about 1/4, thus the sd.dev of means of the posterior of b should be about 1/4 of the st.dev of the simulated b. It can also be verified by:
+It is easy to see that there is no shrinkage for b. It can also be verified by:
 
 ```R
 > mean(abs(groupmeandiff)/mean(abs(colMeans(betas[1:2000,]))))
-[1] 4.14934
+[1] 1.000808
 > sd(groupmeandiff)/sd(colMeans(betas[1:2000,]))
-[1] 4.241122
+[1] 1.000469
 ```
 
-So they also match each other.
-
-We also plotted the mean of sigmat along the chain:
-
-```R
-#plot the mean of sigmat (by the chain steps)
-sigmat <-as.matrix(codaSamples)[,'sigmat']
-sigmamean <- sigmat
-for (i in 1:2000) {
-  sigmamean[i] <- mean(sigmat[1:i])
-}
-plot(sigmamean)
-```
-![](https://github.com/tian52/2016InternProject/blob/master/Model5/mean%20of%20sigmat%20(by%20chain).png)
+So they also match each other (no shrinkage).
