@@ -228,7 +228,7 @@ The source code to simulate 1000 proteins with different abundance patterns in t
 
 The source code to simulate 1000 proteins, in which m proteins have different mean abundance levels in two groups, and the rest proteins have the same mean abundance level, and to run both methods can be found [here](https://github.com/tian52/2016InternProject/blob/master/Model4/banova_multiple_simulation_partial_diff_mdim_YT4.R).
 
-### Check parameters
+### [Chech parameters](https://github.com/tian52/2016InternProject/wiki/Check-parameters-Model-4)
 
 * Standard deviation of the group means in the simulated data set: 0.3685.
 * Standard deviation of the means of posterior betas: 0.3686.
