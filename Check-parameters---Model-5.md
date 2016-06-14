@@ -33,6 +33,10 @@ The plot below shows the relationship between the standard deviation across 100 
 
 ![](https://github.com/tian52/2016InternProject/blob/master/Model5/sigma-sigma.recalc.png)
 
+The histogram of posterior sigmat is:
+
+![](https://github.com/tian52/2016InternProject/blob/master/Model5/Histogram%20of%20posterior%20sigmat.png)
+
 We then calculated the mean of sigma.reclac and sigmat:
 
 ```R
