@@ -102,5 +102,4 @@ for (i in 1:2000) {
 }
 plot(sigmamean)
 ```
-
 ![](https://github.com/tian52/2016InternProject/blob/master/Model5/mean%20of%20sigmat%20(by%20chain).png)
