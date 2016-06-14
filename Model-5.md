@@ -222,7 +222,7 @@ Below are the results for model 5. The first number is the true positive. The se
 * Gamma(0.05,0.05)    15  29
 * Gamma(0.1,0.05)     13  27
 
-### [Check parameters](https://github.com/tian52/2016InternProject/wiki/Check-parameters)
+### [Check parameters](https://github.com/tian52/2016InternProject/wiki/Check-parameters---Model-5)
 
 * Standard deviation of the group means in the simulated data set:
 * Standard deviation of the means of posterior betas: 
