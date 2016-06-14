@@ -67,22 +67,9 @@ It is easy to see that without shrinkage, the values of b are similar to the sim
 
 ```R
 > mean(abs(groupmeandiff)/mean(abs(colMeans(betas[1:2000,]))))
-[1] 4.14934
+[1] 1.000808
 > sd(groupmeandiff)/sd(colMeans(betas[1:2000,]))
-[1] 4.241122
+[1] 1.000469
 ```
 
-So they also match each other.
-
-We also plotted the mean of sigmat along the chain:
-
-```R
-#plot the mean of sigmat (by the chain steps)
-sigmat <-as.matrix(codaSamples)[,'sigmat']
-sigmamean <- sigmat
-for (i in 1:2000) {
-  sigmamean[i] <- mean(sigmat[1:i])
-}
-plot(sigmamean)
-```
-![](https://github.com/tian52/2016InternProject/blob/master/Model5/mean%20of%20sigmat%20(by%20chain).png)
+So they also match each other (no shrinkage).
