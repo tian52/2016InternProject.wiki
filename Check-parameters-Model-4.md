@@ -27,6 +27,10 @@ The standard deviation across 100 proteins for each sample round is"
 [1] 0.5993056
 ```
 
+The histogram of posterior sigma_reclac is:
+
+![](https://github.com/tian52/2016InternProject/blob/master/Model4/Histogram%20of%20posterior%20sigma_recalc.png)
+
 Note that the means of sigma.recalc are calculated from the st.dev of 100 proteins for each sample (first calculate st.dev, then get the mean).
 
 We also checked the st.dev of the group mean difference computed directly from simulated data:
